@@ -360,7 +360,7 @@ body.notebook-body {
 }
 
 /* BOTÓN DE CRAYÓN EXCLUSIVO */
-.crayon-player-btn {
+.crayon-player-label {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -369,7 +369,6 @@ body.notebook-body {
   padding: 14px 10px;
   border-radius: 16px;
   border: 3px solid transparent;
-  cursor: pointer;
   font-family: var(--font-child);
   font-size: 0.82rem;
   font-weight: bold;
@@ -382,88 +381,42 @@ body.notebook-body {
   transition: transform 0.2s ease;
 }
 
-.crayon-player-btn:hover .crayon-icon {
-  transform: rotate(-15deg) scale(1.15);
-}
-
 /* VARIANTES DE BOTÓN DE CRAYÓN */
 .btn-blue {
   background: #eff6ff;
   color: var(--c-blue-deep);
   border-color: var(--c-blue-sky);
 }
-.btn-blue:hover {
-  background: var(--c-blue-deep);
-  color: #fff;
-  box-shadow: 0 6px 16px rgba(30, 58, 138, 0.4);
-}
-
 .btn-grey {
   background: #f1f5f9;
   color: var(--c-charcoal);
   border-color: var(--c-grey-light);
 }
-.btn-grey:hover {
-  background: var(--c-charcoal);
-  color: #fff;
-  box-shadow: 0 6px 16px rgba(17, 24, 39, 0.4);
-}
-
 .btn-celeste {
   background: #f0fdfa;
   color: #0369a1;
   border-color: var(--c-blue-sky);
 }
-.btn-celeste:hover {
-  background: #0284c7;
-  color: #fff;
-  box-shadow: 0 6px 16px rgba(2, 132, 199, 0.4);
-}
-
 .btn-purple {
   background: #faf5ff;
   color: var(--c-purple);
   border-color: var(--c-violet);
 }
-.btn-purple:hover {
-  background: var(--c-purple);
-  color: #fff;
-  box-shadow: 0 6px 18px rgba(124, 58, 237, 0.5);
-}
-
 .btn-indigo {
   background: #eef2ff;
   color: var(--c-indigo);
   border-color: #6366f1;
 }
-.btn-indigo:hover {
-  background: var(--c-indigo);
-  color: #fff;
-  box-shadow: 0 6px 18px rgba(67, 56, 202, 0.5);
-}
-
 .btn-yellow {
   background: #fefce8;
   color: #854d0e;
   border-color: var(--c-yellow);
 }
-.btn-yellow:hover {
-  background: var(--c-yellow);
-  color: #000;
-  box-shadow: 0 6px 16px rgba(250, 204, 21, 0.5);
-}
-
 .btn-mint {
   background: #f0fdf4;
   color: #065f46;
   border-color: var(--c-mint);
 }
-.btn-mint:hover {
-  background: #059669;
-  color: #fff;
-  box-shadow: 0 6px 16px rgba(5, 150, 105, 0.4);
-}
-
 .crayon-specs {
   font-family: var(--font-typewriter);
   font-size: 0.65rem;
