@@ -22,10 +22,11 @@
   --paper-stain: #f3ecd8;
 
   /* COLORES ACCESORIOS DE CERA PASTEL */
-  --c-yellow: #facc15;
-  --c-yellow-light: #fef08a;
+  --c-yellow: #eabf35;
+  --c-yellow-light: #fef3a6;
   --c-mint: #6ee7b7;
-  --c-pink: #f472b6;
+  --c-celeste: #38bdf8;
+  --c-graphite: #27272a;
 
   /* FUENTES */
   --font-child: "Comic Sans MS", "Chalkboard SE", "Comic Neue", cursive, sans-serif;
@@ -231,18 +232,46 @@ body.notebook-body {
 }
 
 .crayon-pill {
+  --swatch: var(--c-blue-deep);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   font-size: 0.75rem;
-  padding: 4px 10px;
-  border-radius: 12px;
+  padding: 5px 10px 5px 8px;
+  border-radius: 12px 7px 12px 7px;
   font-family: var(--font-child);
   font-weight: bold;
+  box-shadow: 1px 2px 0 rgba(40, 35, 28, 0.08);
 }
 
-.blue-pill { background: #dbeafe; color: var(--c-blue-deep); border: 1px solid var(--c-blue-sky); }
-.grey-pill { background: #e5e7eb; color: var(--c-grey); border: 1px solid var(--c-grey-light); }
-.red-pill { background: #fee2e2; color: var(--c-red); border: 1px solid #fca5a5; }
-.purple-pill { background: #f3e8ff; color: var(--c-purple); border: 1px solid var(--c-violet); }
-.black-pill { background: #e4e4e7; color: var(--c-black); border: 1px solid #71717a; }
+.crayon-pill::before {
+  content: "";
+  width: 9px;
+  height: 19px;
+  flex: 0 0 9px;
+  border-radius: 3px 3px 2px 2px;
+  background: linear-gradient(90deg, rgba(255,255,255,.38), transparent 45%), var(--swatch);
+  box-shadow: inset -2px 0 rgba(0,0,0,.14), 1px 1px 1px rgba(0,0,0,.12);
+  transform: rotate(-8deg);
+}
+
+.blue-pill { --swatch: #1e3a8a; background: #dbeafe; color: #1e3a8a; border: 1px solid #60a5fa; }
+.sky-pill { --swatch: #38bdf8; background: #e0f2fe; color: #075985; border: 1px solid #38bdf8; }
+.grey-pill { --swatch: #9ca3af; background: #e5e7eb; color: #374151; border: 1px solid #9ca3af; }
+.red-pill { --swatch: #dc2626; background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+.purple-pill { --swatch: #7c3aed; background: #f3e8ff; color: #6b21a8; border: 1px solid #a855f7; }
+.indigo-pill { --swatch: #3730a3; background: #e0e7ff; color: #312e81; border: 1px solid #6366f1; }
+.black-pill { --swatch: #18181b; background: #e4e4e7; color: #18181b; border: 1px solid #71717a; }
+.yellow-pill { --swatch: #eabf35; background: #fef9c3; color: #713f12; border: 1px solid #eabf35; }
+.mint-pill { --swatch: #34d399; background: #d1fae5; color: #065f46; border: 1px solid #34d399; }
+
+.legend-note {
+  margin-top: 10px;
+  color: #57534e;
+  font-family: var(--font-typewriter);
+  font-size: 0.68rem;
+  line-height: 1.5;
+}
 
 .btn-start-coloring {
   display: inline-block;
@@ -266,18 +295,121 @@ body.notebook-body {
 
 /* LÁMINA / PÁGINA DEL CUADERNO (SISTEMA DE 3 ESPACIOS) */
 .coloring-page {
+  --page-accent: var(--c-blue-deep);
+  --page-secondary: var(--c-blue-sky);
+  --page-border: rgba(30, 58, 138, .30);
+  --page-wash: rgba(96, 165, 250, .13);
+  --page-mark-angle: -6deg;
   position: relative;
-  background: var(--paper-sheet);
-  border: 1px solid var(--paper-border);
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 96% 4%, var(--page-wash) 0 2%, transparent 21%),
+    radial-gradient(ellipse at 2% 97%, var(--page-wash) 0 2%, transparent 19%),
+    var(--paper-sheet);
+  border: 1px solid var(--page-border);
+  border-left: 4px solid var(--page-accent);
   border-radius: 10px 16px 16px 10px;
   padding: 24px;
   margin-bottom: 45px;
-  box-shadow: 4px 6px 20px rgba(0, 0, 0, 0.08);
+  box-shadow: 4px 6px 20px rgba(0, 0, 0, 0.08), -3px 2px 0 var(--page-wash);
+}
+
+/* Cada página conserva papel común, pero acumula cera y marcas de su color. */
+.coloring-page::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  z-index: 0;
+  pointer-events: none;
+  border: 1px solid var(--page-border);
+  border-left: 3px solid var(--page-accent);
+  border-bottom: 2px dashed var(--page-secondary);
+  border-radius: 7px 11px 11px 7px;
+  opacity: .52;
+}
+
+.coloring-page::after {
+  content: "";
+  position: absolute;
+  top: 20px;
+  right: 28px;
+  width: 58px;
+  height: 9px;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 50%;
+  background: repeating-linear-gradient(100deg, var(--page-accent) 0 2px, transparent 2px 6px);
+  opacity: .24;
+  transform: rotate(var(--page-mark-angle));
+}
+
+/* Frío inicial: azul profundo y celeste. */
+.theme-blue {
+  --page-accent: #1e3a8a;
+  --page-secondary: #60a5fa;
+  --page-border: rgba(30, 58, 138, .32);
+  --page-wash: rgba(96, 165, 250, .16);
+  --page-mark-angle: -7deg;
+}
+
+/* La carencia vuelve la hoja ceniza; el rojo aparece como tachón. */
+.theme-grey {
+  --page-accent: #6b7280;
+  --page-secondary: #dc2626;
+  --page-border: rgba(107, 114, 128, .34);
+  --page-wash: rgba(156, 163, 175, .16);
+  --page-mark-angle: 5deg;
+}
+
+/* El celeste del recreo ya queda cercado por carbón. */
+.theme-celeste-charcoal {
+  --page-accent: #38bdf8;
+  --page-secondary: #27272a;
+  --page-border: rgba(39, 39, 42, .28);
+  --page-wash: rgba(56, 189, 248, .13);
+  --page-mark-angle: -3deg;
+}
+
+/* El morado se vuelve una marca visible y el rojo interrumpe el trazo. */
+.theme-purple {
+  --page-accent: #7c3aed;
+  --page-secondary: #dc2626;
+  --page-border: rgba(124, 58, 237, .32);
+  --page-wash: rgba(168, 85, 247, .14);
+  --page-mark-angle: 4deg;
+}
+
+/* El índigo oscurece el margen y estrecha visualmente el espacio. */
+.theme-indigo {
+  --page-accent: #3730a3;
+  --page-secondary: #18181b;
+  --page-border: rgba(55, 48, 163, .34);
+  --page-wash: rgba(67, 56, 202, .13);
+  --page-mark-angle: -5deg;
+}
+
+/* El león conserva el amarillo entre bordes carbón. */
+.theme-lion {
+  --page-accent: #18181b;
+  --page-secondary: #eabf35;
+  --page-border: rgba(24, 24, 27, .34);
+  --page-wash: rgba(234, 191, 53, .20);
+  --page-mark-angle: 6deg;
+}
+
+/* Scape recupera el verde menta, pero las raíces negras permanecen. */
+.theme-scape {
+  --page-accent: #34d399;
+  --page-secondary: #18181b;
+  --page-border: rgba(24, 24, 27, .30);
+  --page-wash: rgba(110, 231, 183, .18);
+  --page-mark-angle: -4deg;
 }
 
 /* MARGEN CON ESPIRAL DE CUADERNO */
 .page-spiral-holes {
   position: absolute;
+  z-index: 2;
   top: 0;
   left: -12px;
   width: 14px;
@@ -293,6 +425,8 @@ body.notebook-body {
 
 /* REJILLA DE 3 ESPACIOS */
 .page-grid {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: 320px 240px 1fr;
   gap: 22px;
@@ -307,7 +441,8 @@ body.notebook-body {
 
 .drawing-frame {
   background: #fff;
-  border: 2px solid #374151;
+  border: 2px solid var(--page-border);
+  border-left: 4px solid var(--page-accent);
   padding: 10px;
   border-radius: 6px;
   box-shadow: 2px 3px 10px rgba(0,0,0,0.06);
@@ -339,8 +474,8 @@ body.notebook-body {
 }
 
 .crayon-panel {
-  background: var(--paper-stain);
-  border: 2px dashed #cbd5e1;
+  background: linear-gradient(145deg, rgba(255,255,255,.72), var(--paper-stain));
+  border: 2px dashed var(--page-secondary);
   border-radius: 12px;
   padding: 16px;
   text-align: center;
@@ -352,6 +487,7 @@ body.notebook-body {
 }
 
 .theme-label {
+  color: var(--page-secondary);
   font-family: var(--font-typewriter);
   font-size: 0.7rem;
   font-weight: bold;
@@ -393,9 +529,9 @@ body.notebook-body {
   border-color: var(--c-grey-light);
 }
 .btn-celeste {
-  background: #f0fdfa;
-  color: #0369a1;
-  border-color: var(--c-blue-sky);
+  background: #e0f2fe;
+  color: #075985;
+  border-color: var(--c-celeste);
 }
 .btn-purple {
   background: #faf5ff;
@@ -408,12 +544,12 @@ body.notebook-body {
   border-color: #6366f1;
 }
 .btn-yellow {
-  background: #fefce8;
-  color: #854d0e;
+  background: #fef9c3;
+  color: #713f12;
   border-color: var(--c-yellow);
 }
 .btn-mint {
-  background: #f0fdf4;
+  background: #d1fae5;
   color: #065f46;
   border-color: var(--c-mint);
 }
@@ -433,8 +569,9 @@ body.notebook-body {
 }
 
 .lyrics-box {
-  background: #ffffff;
-  border-left: 4px solid var(--c-purple);
+  background: rgba(255, 255, 255, .92);
+  border: 1px solid rgba(120, 113, 108, .12);
+  border-left: 4px solid var(--page-accent);
   padding: 12px 14px;
   border-radius: 0 8px 8px 0;
   box-shadow: 1px 2px 6px rgba(0,0,0,0.04);
@@ -453,8 +590,9 @@ body.notebook-body {
 }
 
 .child-handwriting {
-  background: #fefbf3;
-  border: 1px dashed #d6cca9;
+  background: linear-gradient(135deg, #fffdf7, #fefbf3);
+  border: 1px dashed var(--page-border);
+  border-left: 3px solid var(--page-secondary);
   padding: 14px;
   border-radius: 8px;
 }
