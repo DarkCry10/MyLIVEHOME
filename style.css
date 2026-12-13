@@ -456,6 +456,56 @@ body.notebook-body {
   display: block;
 }
 
+/* SELLOS DE CRAYÓN: cubren visualmente la marca de Notebook sin tocar los PNG. */
+.drawing-frame {
+  position: relative;
+}
+
+.drawing-frame::before {
+  content: "";
+  position: absolute;
+  right: 12px;
+  bottom: 29px;
+  z-index: 3;
+  width: 66px;
+  height: 27px;
+  background: var(--stamp-paper, #fffef9);
+  border: 2px dashed var(--stamp-ink, var(--page-accent));
+  border-radius: 6px 11px 5px 9px;
+  box-shadow: 1px 2px 0 rgba(30, 24, 16, .18), inset 0 0 0 1px rgba(255,255,255,.55);
+  transform: rotate(var(--stamp-angle, -4deg));
+  pointer-events: none;
+}
+
+.drawing-frame::after {
+  content: var(--stamp-icon, "✎");
+  position: absolute;
+  right: 12px;
+  bottom: 29px;
+  z-index: 4;
+  width: 66px;
+  height: 27px;
+  display: grid;
+  place-items: center;
+  color: var(--stamp-ink, var(--page-accent));
+  font-family: var(--font-child);
+  font-size: 17px;
+  line-height: 1;
+  text-shadow: .4px .5px 0 rgba(30, 24, 16, .16);
+  transform: rotate(var(--stamp-angle, -4deg));
+  pointer-events: none;
+}
+
+/* Un pequeño sello distinto para cada canción. */
+.theme-blue .drawing-frame { --stamp-icon: "❄"; --stamp-paper: #e0f2fe; --stamp-ink: #1e3a8a; --stamp-angle: -7deg; }
+.theme-grey .drawing-frame { --stamp-icon: "◉"; --stamp-paper: #f1f5f9; --stamp-ink: #991b1b; --stamp-angle: 5deg; }
+.theme-celeste-charcoal .drawing-frame { --stamp-icon: "♡"; --stamp-paper: #e0f2fe; --stamp-ink: #075985; --stamp-angle: -4deg; }
+.theme-purple .drawing-frame { --stamp-icon: "✎"; --stamp-paper: #f3e8ff; --stamp-ink: #6b21a8; --stamp-angle: 4deg; }
+.theme-indigo .drawing-frame { --stamp-icon: "🔒"; --stamp-paper: #e0e7ff; --stamp-ink: #312e81; --stamp-angle: -5deg; }
+.theme-lion .drawing-frame { --stamp-icon: "🦁"; --stamp-paper: #fef3c7; --stamp-ink: #854d0e; --stamp-angle: 6deg; }
+.theme-scape .drawing-frame { --stamp-icon: "🌱"; --stamp-paper: #d1fae5; --stamp-ink: #065f46; --stamp-angle: -4deg; }
+
+
 .page-number {
   display: block;
   font-family: var(--font-typewriter);
